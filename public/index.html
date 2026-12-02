@@ -912,7 +912,6 @@
 
         const levelsOrder = ['Beginner', 'Intermediate', 'Advanced'];
         const levelTrMap = { 'Beginner': 'Başlangıç', 'Intermediate': 'Orta', 'Advanced': 'İleri' };
-        const instructorsPool = ['Dr. Deniz Kaya', 'Prof. Selin Aksoy', 'Mert Demir', 'Prof. Hannah Cho', 'Dr. Emre Yurt', 'PathToLearn Akademi'];
 
         function loadCustomCourses() {
             return JSON.parse(localStorage.getItem('ptl_custom_courses_v5') || '[]');
@@ -951,6 +950,7 @@
             allCourses = [...custom, ...generated];
         }
 
+        localStorage.removeItem('ptl_custom_courses_v5');
         build10000CoursePool();
 
         async function loadRealOcwCoursesIntoPool() {
@@ -1866,7 +1866,6 @@
             const title = document.getElementById('adminCourseTitle').value.trim();
             const domain = document.getElementById('adminCourseDomain').value;
             const level = document.getElementById('adminCourseLevel').value;
-            const instructor = document.getElementById('adminCourseInstructor').value.trim() || 'PathToLearn Akademi';
 
             if (!title) {
                 showToast('Lütfen ders adını gir.', 'error');
@@ -1891,7 +1890,8 @@
             const customList = loadCustomCourses();
             customList.unshift(newCourse);
             saveCustomCourses(customList);
-            build10000CoursePool();
+            localStorage.removeItem('ptl_custom_courses_v5');
+        build10000CoursePool();
 
             document.getElementById('adminCourseTitle').value = '';
             document.getElementById('adminCourseInstructor').value = '';
