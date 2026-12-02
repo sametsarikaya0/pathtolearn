@@ -1,365 +1,349 @@
 <!DOCTYPE html>
-<html lang="tr" class="light" data-palette="indigo">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PathToLearn — Akıllı Öğrenme Yol Haritası</title>
+    <title>PathToLearn — Kişisel Yol Haritası Platformu</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                    },
                     colors: {
                         brand: {
-                            50: 'var(--brand-50)',
-                            100: 'var(--brand-100)',
-                            500: 'var(--brand-500)',
-                            600: 'var(--brand-600)',
-                            700: 'var(--brand-700)',
-                            900: 'var(--brand-900)'
+                            50: 'rgb(var(--brand-50) / <alpha-value>)',
+                            100: 'rgb(var(--brand-100) / <alpha-value>)',
+                            200: 'rgb(var(--brand-200) / <alpha-value>)',
+                            400: 'rgb(var(--brand-400) / <alpha-value>)',
+                            500: 'rgb(var(--brand-500) / <alpha-value>)',
+                            600: 'rgb(var(--brand-600) / <alpha-value>)',
+                            700: 'rgb(var(--brand-700) / <alpha-value>)',
+                            800: 'rgb(var(--brand-800) / <alpha-value>)',
+                            900: 'rgb(var(--brand-900) / <alpha-value>)',
+                            950: 'rgb(var(--brand-950) / <alpha-value>)',
                         }
                     }
                 }
             }
         }
     </script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --brand-50: #eef2ff;
-            --brand-100: #e0e7ff;
-            --brand-500: #6366f1;
-            --brand-600: #4f46e5;
-            --brand-700: #4338ca;
-            --brand-900: #312e81;
-            --accent-2: #06b6d4;
-            --glow-1: rgba(99, 102, 241, 0.11);
-            --glow-2: rgba(6, 182, 212, 0.09);
+        :root,
+        :root[data-palette="indigo"] {
+            --brand-50: 238 242 255;
+            --brand-100: 224 231 255;
+            --brand-200: 199 210 254;
+            --brand-400: 129 140 248;
+            --brand-500: 99 102 241;
+            --brand-600: 79 70 229;
+            --brand-700: 67 56 202;
+            --brand-800: 55 48 163;
+            --brand-900: 49 46 129;
+            --brand-950: 30 27 75;
+            --grad-from: #4f46e5;
+            --grad-via: #7c3aed;
+            --grad-to: #0ea5e9;
         }
-
-        html[data-palette="indigo"] {
-            --brand-50: #eef2ff;
-            --brand-100: #e0e7ff;
-            --brand-500: #6366f1;
-            --brand-600: #4f46e5;
-            --brand-700: #4338ca;
-            --brand-900: #312e81;
-            --accent-2: #06b6d4;
-            --glow-1: rgba(99, 102, 241, 0.12);
-            --glow-2: rgba(6, 182, 212, 0.09);
+        :root[data-palette="ocean"] {
+            --brand-50: 240 249 255;
+            --brand-100: 224 242 254;
+            --brand-200: 186 230 253;
+            --brand-400: 56 189 248;
+            --brand-500: 14 165 233;
+            --brand-600: 2 132 199;
+            --brand-700: 3 105 161;
+            --brand-800: 7 89 133;
+            --brand-900: 12 74 110;
+            --brand-950: 8 47 73;
+            --grad-from: #0284c7;
+            --grad-via: #0ea5e9;
+            --grad-to: #14b8a6;
         }
-
-        html[data-palette="rose"] {
-            --brand-50: #fff1f2;
-            --brand-100: #ffe4e6;
-            --brand-500: #f43f5e;
-            --brand-600: #e11d48;
-            --brand-700: #be123c;
-            --brand-900: #881337;
-            --accent-2: #f97316;
-            --glow-1: rgba(244, 63, 94, 0.11);
-            --glow-2: rgba(249, 115, 22, 0.09);
+        :root[data-palette="rose"] {
+            --brand-50: 255 241 242;
+            --brand-100: 255 228 230;
+            --brand-200: 254 205 211;
+            --brand-400: 251 113 133;
+            --brand-500: 244 63 94;
+            --brand-600: 225 29 72;
+            --brand-700: 190 18 60;
+            --brand-800: 159 18 57;
+            --brand-900: 136 19 55;
+            --brand-950: 76 5 25;
+            --grad-from: #e11d48;
+            --grad-via: #ec4899;
+            --grad-to: #f97316;
         }
-
-        html[data-palette="amber"] {
-            --brand-50: #fffbeb;
-            --brand-100: #fef3c7;
-            --brand-500: #f59e0b;
-            --brand-600: #d97706;
-            --brand-700: #b45309;
-            --brand-900: #78350f;
-            --accent-2: #ec4899;
-            --glow-1: rgba(245, 158, 11, 0.12);
-            --glow-2: rgba(236, 72, 153, 0.08);
+        :root[data-palette="amber"] {
+            --brand-50: 255 251 235;
+            --brand-100: 254 243 199;
+            --brand-200: 253 230 138;
+            --brand-400: 251 191 36;
+            --brand-500: 245 158 11;
+            --brand-600: 217 119 6;
+            --brand-700: 180 83 9;
+            --brand-800: 146 64 14;
+            --brand-900: 120 53 15;
+            --brand-950: 69 26 3;
+            --grad-from: #d97706;
+            --grad-via: #f59e0b;
+            --grad-to: #ea580c;
         }
-
-        html[data-palette="ocean"] {
-            --brand-50: #f0f9ff;
-            --brand-100: #e0f2fe;
-            --brand-500: #0ea5e9;
-            --brand-600: #0284c7;
-            --brand-700: #0369a1;
-            --brand-900: #0c4a6e;
-            --accent-2: #6366f1;
-            --glow-1: rgba(14, 165, 233, 0.12);
-            --glow-2: rgba(99, 102, 241, 0.09);
-        }
-
-        html[data-palette="emerald"] {
-            --brand-50: #f0fdf4;
-            --brand-100: #dcfce7;
-            --brand-500: #22c55e;
-            --brand-600: #16a34a;
-            --brand-700: #15803d;
-            --brand-900: #14532d;
-            --accent-2: #14b8a6;
-            --glow-1: rgba(34, 197, 94, 0.10);
-            --glow-2: rgba(20, 184, 166, 0.08);
+        :root[data-palette="emerald"] {
+            --brand-50: 236 253 245;
+            --brand-100: 209 250 229;
+            --brand-200: 167 243 208;
+            --brand-400: 52 211 153;
+            --brand-500: 16 185 129;
+            --brand-600: 5 150 105;
+            --brand-700: 4 120 87;
+            --brand-800: 6 95 70;
+            --brand-900: 6 78 59;
+            --brand-950: 2 44 34;
+            --grad-from: #059669;
+            --grad-via: #10b981;
+            --grad-to: #0284c7;
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-image: radial-gradient(circle at 15% 10%, var(--glow-1), transparent 38%),
-                              radial-gradient(circle at 85% 20%, var(--glow-2), transparent 42%);
-        }
-
-        .accent-gradient {
-            background-image: linear-gradient(135deg, var(--brand-600), var(--accent-2));
-        }
-
-        .title-gradient {
-            background-image: linear-gradient(90deg, var(--brand-600), var(--accent-2));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+            transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .smooth-ui {
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.25s ease, box-shadow 0.25s ease;
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.3s ease;
         }
 
-        @keyframes viewSlideIn {
-            0% { opacity: 0; transform: translateY(14px) scale(0.992); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
+        @keyframes viewFadeIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.992); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
+
         .view-enter {
-            animation: viewSlideIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: viewFadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        @keyframes popIn {
-            0% { opacity: 0; transform: translateY(16px) scale(0.96); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
+
+        .accent-gradient {
+            background-image: linear-gradient(135deg, var(--grad-from), var(--grad-via), var(--grad-to));
         }
-        .pop-enter {
-            animation: popIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
         }
-        @media (prefers-reduced-motion: reduce) {
-            .view-enter, .pop-enter, .smooth-ui { animation: none !important; transition: none !important; }
-        }
-        @media print {
-            body * { visibility: hidden; }
-            #certificateModal, #certificateModal * { visibility: visible; }
-            #certificateModal { position: fixed; inset: 0; background: #fff; }
+
+        .dark .glass-header {
+            background: rgba(15, 23, 42, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
         }
     </style>
 </head>
-<body class="bg-slate-100/80 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen smooth-ui flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
 
-    <!-- AKILLI YUKARI / AŞAĞI KAYDIR BUTONLARI -->
-    <div id="scrollNavFab" class="fixed bottom-6 right-6 z-[70] flex flex-col space-y-2">
-        <button id="scrollTopBtn" onclick="scrollToTopSmooth()" title="Yukarı Kaydır" aria-label="Yukarı Kaydır" class="hidden w-11 h-11 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-500 hover:text-brand-600 shadow-lg backdrop-blur-md flex items-center justify-center transition hover:scale-105">
+    <!-- Bildirim Kutusu -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+    <!-- Yukarı / Aşağı Kaydırma Butonları -->
+    <div id="scrollNavButtons" class="fixed bottom-5 left-5 z-40 flex flex-col space-y-2">
+        <button
+            id="scrollTopBtn"
+            type="button"
+            onclick="scrollToTopSmooth()"
+            title="Sayfanın En Üstüne Çık"
+            aria-label="Sayfanın En Üstüne Çık"
+            class="hidden w-10 h-10 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-500 hover:text-brand-600 shadow-lg flex items-center justify-center transition"
+        >
             <i data-lucide="arrow-up" class="w-4 h-4"></i>
         </button>
-        <button id="scrollBottomBtn" onclick="scrollToBottomSmooth()" title="Aşağı Kaydır" aria-label="Aşağı Kaydır" class="w-11 h-11 rounded-2xl accent-gradient text-white shadow-lg flex items-center justify-center transition hover:scale-105">
+        <button
+            id="scrollBottomBtn"
+            type="button"
+            onclick="scrollToBottomSmooth()"
+            title="Sayfanın En Altına İn"
+            aria-label="Sayfanın En Altına İn"
+            class="hidden w-10 h-10 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-500 hover:text-brand-600 shadow-lg flex items-center justify-center transition"
+        >
             <i data-lucide="arrow-down" class="w-4 h-4"></i>
         </button>
     </div>
 
-    <!-- Toast Bildirim -->
-    <div id="toastContainer" class="fixed bottom-32 right-6 z-[80] space-y-2.5 pointer-events-none"></div>
-
-    <!-- HOŞ GELDİNİZ POPUP PENCERESİ -->
-    <div id="welcomeModal" class="hidden fixed inset-0 z-[60] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeWelcomeModal(event)">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 w-full max-w-lg rounded-3xl p-7 shadow-2xl space-y-5 pop-enter" onclick="event.stopPropagation()">
-            <div class="flex items-start justify-between gap-4">
+    <!-- HOŞ GELDİNİZ POPUP -->
+    <div id="welcomeModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeWelcomeModal(event)">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-7 shadow-2xl space-y-5" onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center space-x-3">
-                    <div class="w-11 h-11 rounded-2xl accent-gradient text-white flex items-center justify-center shadow-lg">
+                    <div class="w-11 h-11 rounded-2xl accent-gradient text-white flex items-center justify-center shadow">
                         <i data-lucide="sparkles" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-600 dark:text-brand-400">Hoş Geldin</span>
-                        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white" id="welcomeModalTitle">PathToLearn'e Hoş Geldin!</h3>
+                        <h3 id="welcomeModalTitle" class="text-lg font-extrabold text-slate-900 dark:text-white">PathToLearn'e Hoş Geldin!</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Kişisel öğrenme rotanı oluştur</p>
                     </div>
                 </div>
-                <button onclick="closeWelcomeModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                <button type="button" onclick="closeWelcomeModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed" id="welcomeModalText">
-                10.000+ derslik geniş katalog içinde ne öğrenmek istediğini yaz; hedefine, sürene ve amacına uygun yol haritasını ayrı sekmede oluşturalım.
+            <p id="welcomeModalText" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Gerçek ders kataloğumuzda ne öğrenmek istediğini cümle olarak yaz; sana özel yol haritanı ayrı sekmede oluşturalım.
             </p>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-                <label class="inline-flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400 cursor-pointer">
-                    <input type="checkbox" id="dontShowWelcomeCheckbox" class="rounded text-brand-600 focus:ring-brand-500">
-                    <span>Bir daha gösterme</span>
-                </label>
-                <button onclick="closeWelcomeModal()" class="px-5 py-2.5 rounded-xl accent-gradient text-white text-xs font-extrabold shadow-md hover:opacity-95 transition">
-                    Keşfetmeye Başla
+            <label class="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400 cursor-pointer select-none">
+                <input type="checkbox" id="dontShowWelcomeCheckbox" class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+                <span>Bu pencereyi bir daha otomatik gösterme</span>
+            </label>
+            <div class="flex items-center justify-end gap-2.5 pt-1">
+                <button type="button" onclick="closeWelcomeModal()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    Kapat
+                </button>
+                <button type="button" onclick="closeWelcomeModal(); focusRoadmapCreator();" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold transition">
+                    Hemen Başla
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- GİRİŞ YAP / KAYIT OL MODAL -->
-    <div id="authModal" class="hidden fixed inset-0 z-[60] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeAuthModal(event)">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full max-w-md rounded-3xl p-7 shadow-2xl space-y-6 pop-enter" onclick="event.stopPropagation()">
+    <!-- GİRİŞ / KAYIT POPUP -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeAuthModal(event)">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-5" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center">
-                        <i data-lucide="shield-check" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">Hesap İşlemleri</h3>
-                </div>
-                <button onclick="closeAuthModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Hesap İşlemleri</h3>
+                <button type="button" onclick="closeAuthModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-
-            <div class="flex rounded-2xl bg-slate-100 dark:bg-slate-800 p-1">
-                <button onclick="switchAuthMode('login')" id="authTabLogin" class="flex-1 py-2.5 rounded-xl text-xs font-bold transition bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">Giriş Yap</button>
-                <button onclick="switchAuthMode('register')" id="authTabRegister" class="flex-1 py-2.5 rounded-xl text-xs font-bold transition text-slate-500 dark:text-slate-400">Kayıt Ol</button>
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800">
+                <button id="authTabLogin" type="button" onclick="switchAuthMode('login')" class="py-2.5 rounded-xl text-xs font-bold transition bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">
+                    Giriş Yap
+                </button>
+                <button id="authTabRegister" type="button" onclick="switchAuthMode('register')" class="py-2.5 rounded-xl text-xs font-bold transition text-slate-500 dark:text-slate-400">
+                    Kayıt Ol
+                </button>
             </div>
-
-            <div class="space-y-4">
+            <div class="space-y-3 text-xs">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">Kullanıcı Adı</label>
-                    <input type="text" id="authInputName" placeholder="Kullanıcı adın" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <label class="block font-bold uppercase text-slate-500 mb-1">Kullanıcı Adı</label>
+                    <input type="text" id="authInputName" placeholder="Kullanıcı adın" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">Şifre</label>
-                    <input type="password" id="authInputPass" placeholder="Şifren" onkeydown="if(event.key==='Enter') handleAuthSubmit()" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <label class="block font-bold uppercase text-slate-500 mb-1">Şifre</label>
+                    <input type="password" id="authInputPass" placeholder="Şifren" onkeydown="if(event.key==='Enter') handleAuthSubmit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
                 </div>
-                <button onclick="handleAuthSubmit()" id="authSubmitBtn" class="w-full py-3.5 rounded-xl accent-gradient text-white font-extrabold text-sm shadow-lg hover:opacity-95 transition">
+                <button id="authSubmitBtn" type="button" onclick="handleAuthSubmit()" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-extrabold transition">
                     Giriş Yap
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- SERTİFİKA MODALI -->
-    <div id="certificateModal" class="hidden fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeCertificate(event)">
-        <div class="bg-white text-slate-900 w-full max-w-2xl rounded-3xl p-8 shadow-2xl border-8 border-brand-500 relative space-y-6 text-center pop-enter" onclick="event.stopPropagation()">
-            <button onclick="closeCertificate()" class="absolute top-4 right-4 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-            <div class="space-y-2">
-                <div class="w-16 h-16 accent-gradient text-white rounded-2xl flex items-center justify-center mx-auto shadow-lg">
-                    <i data-lucide="award" class="w-8 h-8"></i>
-                </div>
-                <h3 class="text-xs font-bold tracking-widest text-brand-600 uppercase">PathToLearn Başarı Sertifikası</h3>
-                <h2 class="text-3xl font-extrabold tracking-tight">Kişisel Öğrenme Yol Haritası</h2>
+    <!-- SERTİFİKA POPUP -->
+    <div id="certificateModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeCertificate(event)">
+        <div class="bg-white dark:bg-slate-900 border-2 border-brand-500/40 rounded-3xl max-w-md w-full p-7 shadow-2xl space-y-4 text-center" onclick="event.stopPropagation()">
+            <div class="w-12 h-12 rounded-2xl bg-brand-500/15 text-brand-600 dark:text-brand-400 mx-auto flex items-center justify-center">
+                <i data-lucide="award" class="w-6 h-6"></i>
             </div>
-            <p class="text-sm text-slate-600">Bu belge, aşağıdaki öğrenicinin seçtiği yol haritasındaki dersleri başarıyla tamamladığını onaylar:</p>
-            <div class="py-4 border-y border-slate-200">
-                <h1 class="text-2xl font-extrabold text-brand-700" id="certUserName">Misafir Öğrenci</h1>
-                <p class="text-xs text-slate-500 mt-1" id="certDate">Tarih: 2026</p>
-            </div>
-            <button onclick="window.print()" class="px-6 py-3 rounded-xl bg-brand-600 text-white text-xs font-bold hover:bg-brand-500 transition inline-flex items-center space-x-2">
-                <i data-lucide="printer" class="w-4 h-4"></i>
-                <span>Yazdır / PDF Kaydet</span>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-brand-600 dark:text-brand-400">PathToLearn Katılım Özeti</div>
+            <h3 id="certUserName" class="text-xl font-extrabold text-slate-900 dark:text-white">Öğrenci</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Kişisel öğrenme yol haritası üzerinde tamamladığın dersler için oluşturulan özet kart.</p>
+            <div id="certDate" class="text-xs font-bold text-slate-600 dark:text-slate-300 pt-1"></div>
+            <button type="button" onclick="closeCertificate()" class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-extrabold hover:bg-brand-600 transition">
+                Kapat
             </button>
         </div>
     </div>
 
-    <!-- ÜST VERİ ÇUBUĞU -->
-    <header class="border-b border-slate-200/80 dark:border-slate-800/90 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md sticky top-0 z-40 smooth-ui">
+    <!-- ÜST MENÜ -->
+    <header class="glass-header sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 smooth-ui">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-            <div class="flex items-center space-x-2.5 cursor-pointer shrink-0" onclick="navigateTo('home')">
-                <div class="w-9 h-9 rounded-xl accent-gradient flex items-center justify-center text-white shadow-md">
+            <button type="button" onclick="navigateTo('home')" class="flex items-center space-x-2.5 shrink-0 text-left group">
+                <div class="w-9 h-9 rounded-xl accent-gradient flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
                     <i data-lucide="compass" class="w-5 h-5"></i>
                 </div>
-                <span class="font-extrabold text-base sm:text-lg tracking-tight title-gradient">
+                <span class="font-extrabold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-brand-600 to-violet-500 dark:from-brand-400 dark:to-violet-400">
                     PathToLearn
                 </span>
-            </div>
+            </button>
 
-            <nav class="hidden xl:flex items-center space-x-1">
-                <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center space-x-1.5">
-                    <i data-lucide="home" class="w-3.5 h-3.5 text-brand-500"></i>
-                    <span>Ana Sayfa</span>
+            <nav class="hidden xl:flex items-center space-x-1 text-xs font-bold">
+                <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap">Ana Sayfa</button>
+                <button type="button" data-nav="roadmap" onclick="navigateTo('roadmap')" class="nav-btn px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap">Yol Haritası</button>
+                <button type="button" data-nav="recommendedPaths" onclick="navigateTo('recommendedPaths')" class="nav-btn px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap">Önerilen Yollar</button>
+                <button type="button" data-nav="exampleRoadmaps" onclick="navigateTo('exampleRoadmaps')" class="nav-btn px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap">Örnek Yol Haritaları</button>
+                <button type="button" data-nav="recommendedCourses" onclick="navigateTo('recommendedCourses')" class="nav-btn px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap">Önerilen Dersler</button>
+                <button type="button" data-nav="completed" onclick="navigateTo('completed')" class="nav-btn px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center space-x-1.5 whitespace-nowrap">
+                    <span>Bitirilenler</span>
+                    <span id="completedCountBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400 font-extrabold">0</span>
                 </button>
-                <button onclick="navigateTo('roadmap')" data-nav="roadmap" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center space-x-1.5">
-                    <i data-lucide="route" class="w-3.5 h-3.5 text-brand-500"></i>
-                    <span>Yol Haritası</span>
-                </button>
-                <button onclick="navigateTo('recommendedPaths')" data-nav="recommendedPaths" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center space-x-1.5">
-                    <i data-lucide="map" class="w-3.5 h-3.5 text-brand-500"></i>
-                    <span>Önerilen Yollar</span>
-                </button>
-                <button onclick="navigateTo('exampleRoadmaps')" data-nav="exampleRoadmaps" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center space-x-1.5">
-                    <i data-lucide="layers" class="w-3.5 h-3.5 text-brand-500"></i>
-                    <span>Örnek Yol Haritaları</span>
-                </button>
-                <button onclick="navigateTo('recommendedCourses')" data-nav="recommendedCourses" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center space-x-1.5">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-500"></i>
-                    <span>Önerilen Dersler</span>
-                </button>
-                <button onclick="navigateTo('completed')" data-nav="completed" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center space-x-1.5">
-                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-brand-500"></i>
-                    <span>Bitirilenler (<span id="completedCountBadge">0</span>)</span>
-                </button>
-                <button onclick="navigateTo('admin')" data-nav="admin" id="adminNavDesktop" class="hidden nav-btn px-3 py-1.5 rounded-xl text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 hover:opacity-90 transition flex items-center space-x-1.5">
-                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"></i>
+                <button id="adminNavDesktop" type="button" data-nav="admin" onclick="navigateTo('admin')" class="nav-btn hidden px-3 py-2 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 hover:opacity-90 transition flex items-center space-x-1 whitespace-nowrap">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
                     <span>Admin</span>
                 </button>
-                <button onclick="navigateTo('help')" data-nav="help" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center space-x-1.5">
+                <button type="button" data-nav="help" onclick="navigateTo('help')" class="nav-btn px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center space-x-1 whitespace-nowrap">
                     <i data-lucide="help-circle" class="w-3.5 h-3.5 text-brand-500"></i>
                     <span>Yardım</span>
                 </button>
             </nav>
 
-            <div class="flex items-center space-x-2 shrink-0">
-                <select id="paletteSelect" onchange="setColorPalette(this.value)" aria-label="Renk Teması" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
+                <div class="hidden sm:flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-extrabold" title="Çalışma Serisi">
+                    <i data-lucide="flame" class="w-3.5 h-3.5 fill-amber-500 text-amber-500"></i>
+                    <span id="streakCountText">1g</span>
+                </div>
+
+                <select
+                    id="paletteSelect"
+                    aria-label="Renk Paleti"
+                    onchange="setColorPalette(this.value)"
+                    class="px-2 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
+                >
                     <option value="indigo">İndigo</option>
                     <option value="ocean">Okyanus</option>
-                    <option value="rose">Mercan</option>
+                    <option value="rose">Gül</option>
                     <option value="amber">Kehribar</option>
                     <option value="emerald">Zümrüt</option>
                 </select>
 
-                <div class="hidden sm:flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 text-brand-700 dark:text-brand-300 text-xs font-extrabold">
-                    <i data-lucide="flame" class="w-3.5 h-3.5 text-brand-500"></i>
-                    <span id="streakCountText">1g</span>
-                </div>
-
-                <button onclick="toggleTheme()" aria-label="Açık Koyu Mod" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:scale-105 transition">
+                <button type="button" onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:ring-2 ring-brand-500/40 transition" title="Açık / Koyu Tema">
                     <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
                     <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
                 </button>
 
-                <button onclick="navigateTo('profile')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-brand-500 transition flex items-center space-x-1.5 text-xs font-bold">
-                    <i data-lucide="user-circle" class="w-4 h-4 text-brand-500"></i>
-                    <span id="headerUserLabel" class="hidden md:inline max-w-[90px] truncate">Profil</span>
+                <button type="button" onclick="navigateTo('profile')" class="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center space-x-1.5 transition">
+                    <i data-lucide="user" class="w-3.5 h-3.5 text-brand-500"></i>
+                    <span id="headerUserLabel" class="max-w-[85px] truncate">Profil</span>
                 </button>
 
-                <button id="headerAuthBtn" onclick="openAuthModal('login')" class="px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold transition shadow-sm flex items-center space-x-1.5">
-                    <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
-                    <span>Giriş / Kayıt</span>
+                <button id="headerAuthBtn" type="button" onclick="openAuthModal('login')" class="px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold transition shadow-sm">
+                    Giriş
                 </button>
 
-                <button id="headerLogoutBtn" onclick="logoutUser()" class="hidden p-2 rounded-xl text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition" title="Çıkış Yap">
-                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                <button id="headerLogoutBtn" type="button" onclick="logoutUser()" class="hidden px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-rose-50 dark:hover:bg-rose-950/40 hover:text-rose-600 text-xs font-bold transition" title="Çıkış Yap">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Mobil / Tablet Menü Şeridi -->
-        <div class="flex xl:hidden items-center space-x-1.5 px-3 py-2 border-t border-slate-100 dark:border-slate-800/80 overflow-x-auto text-xs font-bold">
-            <button onclick="navigateTo('home')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 whitespace-nowrap flex items-center space-x-1">
-                <i data-lucide="home" class="w-3.5 h-3.5 text-brand-500"></i><span>Ana Sayfa</span>
-            </button>
-            <button onclick="navigateTo('roadmap')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 whitespace-nowrap flex items-center space-x-1">
-                <i data-lucide="route" class="w-3.5 h-3.5 text-brand-500"></i><span>Yol Haritası</span>
-            </button>
-            <button onclick="navigateTo('recommendedPaths')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 whitespace-nowrap flex items-center space-x-1">
-                <i data-lucide="map" class="w-3.5 h-3.5 text-brand-500"></i><span>Önerilen Yollar</span>
-            </button>
-            <button onclick="navigateTo('exampleRoadmaps')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 whitespace-nowrap flex items-center space-x-1">
-                <i data-lucide="layers" class="w-3.5 h-3.5 text-brand-500"></i><span>Örnek Haritalar</span>
-            </button>
-            <button onclick="navigateTo('recommendedCourses')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 whitespace-nowrap flex items-center space-x-1">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-500"></i><span>Önerilen Dersler</span>
-            </button>
-            <button onclick="navigateTo('completed')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 whitespace-nowrap flex items-center space-x-1">
-                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-brand-500"></i><span>Bitirilenler</span>
-            </button>
-            <button onclick="navigateTo('admin')" id="adminNavMobile" class="hidden px-2.5 py-1.5 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 whitespace-nowrap flex items-center space-x-1">
+        <!-- Mobil / Tablet Sekme Şeridi -->
+        <div class="flex xl:hidden items-center space-x-1.5 px-4 py-2 overflow-x-auto border-t border-slate-200/60 dark:border-slate-800/60 text-xs font-bold">
+            <button type="button" onclick="navigateTo('home')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 whitespace-nowrap">Ana Sayfa</button>
+            <button type="button" onclick="navigateTo('roadmap')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 whitespace-nowrap">Yol Haritası</button>
+            <button type="button" onclick="navigateTo('recommendedPaths')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 whitespace-nowrap">Önerilen Yollar</button>
+            <button type="button" onclick="navigateTo('exampleRoadmaps')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 whitespace-nowrap">Örnek Yollar</button>
+            <button type="button" onclick="navigateTo('recommendedCourses')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 whitespace-nowrap">Önerilen Dersler</button>
+            <button type="button" onclick="navigateTo('completed')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 whitespace-nowrap">Bitirilenler</button>
+            <button id="adminNavMobile" type="button" onclick="navigateTo('admin')" class="hidden px-2.5 py-1.5 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 whitespace-nowrap flex items-center space-x-1">
                 <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i><span>Admin</span>
             </button>
-            <button onclick="navigateTo('help')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 whitespace-nowrap flex items-center space-x-1">
+            <button type="button" onclick="navigateTo('help')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 whitespace-nowrap flex items-center space-x-1">
                 <i data-lucide="help-circle" class="w-3.5 h-3.5 text-brand-500"></i><span>Yardım</span>
             </button>
         </div>
@@ -375,23 +359,23 @@
                     <div class="space-y-2.5">
                         <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-[11px] font-extrabold uppercase tracking-wider">
                             <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
-                            <span>10.000+ Derslik Akıllı Rota Motoru</span>
+                            <span id="catalogCountBadge">Gerçek OCW Ders Kataloğu</span>
                         </div>
                         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white" id="homeHeroTitle">
                             PathToLearn Nedir, Ne Yapar?
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed" id="homeHeroDesc">
-                            PathToLearn, 10.000+ derslik katalog içinde yazdığın cümleden branşı, seviyeyi, hedef süreyi ve destek alanları analiz ederek sana özel yol haritası oluşturur ve ayrı bir sekmede sunar.
+                            PathToLearn, gerçek ders kataloğundaki dersler içinden yazdığın cümleye göre branşı, seviyeyi, hedef süreyi ve destek alanları analiz ederek sana özel yol haritası oluşturur ve ayrı bir sekmede sunar.
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                        <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold transition shadow-sm">
+                        <button type="button" onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold transition shadow-sm">
                             Giriş Yap
                         </button>
-                        <button onclick="openAuthModal('register')" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-extrabold transition">
+                        <button type="button" onclick="openAuthModal('register')" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-extrabold transition">
                             Kayıt Ol
                         </button>
-                        <button onclick="openWelcomeModal(true)" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-brand-600 transition">
+                        <button type="button" onclick="openWelcomeModal(true)" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-brand-600 transition">
                             Hoş Geldiniz Kartını Aç
                         </button>
                     </div>
@@ -409,7 +393,7 @@
                             Bugün 25 dakikalık odak seansı yap; bütçe veya seçtiğin branştaki ilk adımı tamamla.
                         </p>
                     </div>
-                    <button onclick="applyDailySuggestion()" class="w-full py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-extrabold transition flex items-center justify-center space-x-1.5 shadow-sm">
+                    <button type="button" onclick="applyDailySuggestion()" class="w-full py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-extrabold transition flex items-center justify-center space-x-1.5 shadow-sm">
                         <span>Öneriyi Yol Haritasına Taşı</span>
                         <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                     </button>
@@ -439,7 +423,7 @@
                         >
                         <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5"></i>
                     </div>
-                    <button onclick="createRoadmapInTab()" class="px-6 py-3.5 rounded-2xl accent-gradient hover:opacity-95 text-white text-sm font-extrabold transition shadow-lg flex items-center justify-center space-x-2 shrink-0">
+                    <button type="button" onclick="createRoadmapInTab()" class="px-6 py-3.5 rounded-2xl accent-gradient hover:opacity-95 text-white text-sm font-extrabold transition shadow-lg flex items-center justify-center space-x-2 shrink-0">
                         <span>Yol Haritası Sekmesinde Aç</span>
                         <i data-lucide="external-link" class="w-4 h-4"></i>
                     </button>
@@ -509,7 +493,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
                     <input type="text" id="commentAuthorInput" placeholder="Adın veya rumuzun" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
                     <input type="text" id="commentTextInput" placeholder="Bir ders veya yol haritası önerisi bırak..." onkeydown="if(event.key==='Enter') addCommunityComment()" class="md:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
-                    <button onclick="addCommunityComment()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold transition flex items-center justify-center space-x-1.5">
+                    <button type="button" onclick="addCommunityComment()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold transition flex items-center justify-center space-x-1.5">
                         <i data-lucide="send" class="w-3.5 h-3.5"></i>
                         <span>Öneri Bırak</span>
                     </button>
@@ -523,7 +507,7 @@
         <section id="viewRoadmap" class="hidden space-y-6 view-enter">
             <div id="roadmapHeaderCard" class="hidden flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div class="space-y-1">
-                    <button onclick="navigateTo('home')" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center space-x-1 mb-1">
+                    <button type="button" onclick="navigateTo('home')" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center space-x-1 mb-1">
                         <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
                         <span>Ana Sayfaya Dön</span>
                     </button>
@@ -532,12 +516,12 @@
                 </div>
 
                 <div id="roadmapActionControls" class="hidden flex-wrap items-center gap-2.5">
-                    <button onclick="loadMoreRoadmapCourses()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold transition shadow-sm flex items-center space-x-1.5">
+                    <button type="button" onclick="loadMoreRoadmapCourses()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold transition shadow-sm flex items-center space-x-1.5">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                         <span>+6 Ek Ders Daha Göster</span>
                     </button>
 
-                    <button onclick="exportRoadmapMarkdown()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-extrabold transition flex items-center space-x-1.5">
+                    <button type="button" onclick="exportRoadmapMarkdown()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-extrabold transition flex items-center space-x-1.5">
                         <i data-lucide="download" class="w-3.5 h-3.5 text-brand-500"></i>
                         <span>.MD İndir</span>
                     </button>
@@ -584,7 +568,7 @@
                     <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Önerilen Yollar</h2>
                     <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Bir yola tıkla ve doğrudan Yol Haritası sekmesinde aç.</p>
                 </div>
-                <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-90 transition flex items-center space-x-1.5">
+                <button type="button" onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-90 transition flex items-center space-x-1.5">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Ana Sayfaya Dön</span>
                 </button>
             </div>
@@ -598,7 +582,7 @@
                     <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Örnek Yol Haritaları</h2>
                     <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Hedef cümlelere göre oluşturulmuş örnek aşamalı rotalar.</p>
                 </div>
-                <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-90 transition flex items-center space-x-1.5">
+                <button type="button" onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-90 transition flex items-center space-x-1.5">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Ana Sayfaya Dön</span>
                 </button>
             </div>
@@ -610,9 +594,9 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Önerilen Dersler</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Tarih, Müzik, Resim, Psikoloji, Para Yönetimi ve Teknoloji 101 derslerinden seçkiler.</p>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Gerçek eğitmenler tarafından verilen ders seçkileri.</p>
                 </div>
-                <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-90 transition flex items-center space-x-1.5">
+                <button type="button" onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-90 transition flex items-center space-x-1.5">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Ana Sayfaya Dön</span>
                 </button>
             </div>
@@ -627,10 +611,10 @@
                     <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Tamamladığın dersler ve sertifikan.</p>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <button onclick="openCertificate()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold hover:bg-brand-500 transition flex items-center space-x-1.5">
+                    <button type="button" onclick="openCertificate()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold hover:bg-brand-500 transition flex items-center space-x-1.5">
                         <i data-lucide="award" class="w-3.5 h-3.5"></i><span>Sertifika</span>
                     </button>
-                    <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-90 transition flex items-center space-x-1.5">
+                    <button type="button" onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-90 transition flex items-center space-x-1.5">
                         <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Ana Sayfaya Dön</span>
                     </button>
                 </div>
@@ -645,7 +629,7 @@
                     <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Admin Yönetim Merkezi</h2>
                     <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Ana sayfa metinlerini, hazır cümleleri, kalıcı özel dersleri ve yorumları yönet.</p>
                 </div>
-                <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-90 transition flex items-center space-x-1.5">
+                <button type="button" onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-90 transition flex items-center space-x-1.5">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Ana Sayfaya Dön</span>
                 </button>
             </div>
@@ -682,7 +666,7 @@
                             <label class="block font-bold uppercase text-slate-500 mb-1">Hoş Geldiniz Popup Mesajı</label>
                             <textarea id="adminWelcomeBody" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
                         </div>
-                        <button onclick="saveAdminSiteSettings()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-extrabold transition">
+                        <button type="button" onclick="saveAdminSiteSettings()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-extrabold transition">
                             Metin Ayarlarını Kaydet
                         </button>
                     </div>
@@ -698,7 +682,7 @@
                         <input type="text" id="adminChip1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
                         <input type="text" id="adminChip2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
                         <input type="text" id="adminChip3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-                        <button onclick="saveAdminChips()" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-600 text-white font-extrabold transition">
+                        <button type="button" onclick="saveAdminChips()" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-600 text-white font-extrabold transition">
                             Hızlı Cümleleri Güncelle
                         </button>
                     </div>
@@ -730,8 +714,8 @@
                                 <option value="Advanced">İleri</option>
                             </select>
                         </div>
-                        <input type="text" id="adminCourseInstructor" placeholder="Eğitmen adı" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-                        <button onclick="addAdminCustomCourse()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-extrabold transition">
+                        <input type="text" id="adminCourseInstructor" placeholder="Gerçek eğitmen adı (Örn: Prof. ...)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                        <button type="button" onclick="addAdminCustomCourse()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-extrabold transition">
                             Dersi Havuza Kalıcı Ekle
                         </button>
                     </div>
@@ -744,7 +728,7 @@
                         <i data-lucide="shield-alert" class="w-4 h-4 text-brand-500"></i>
                         <span>Topluluk Yorum Yönetimi</span>
                     </h3>
-                    <button onclick="resetAdminDefaults()" class="px-3.5 py-2 rounded-xl border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-50 dark:hover:bg-rose-950/30 transition">
+                    <button type="button" onclick="resetAdminDefaults()" class="px-3.5 py-2 rounded-xl border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-50 dark:hover:bg-rose-950/30 transition">
                         Metinleri Varsayılana Döndür
                     </button>
                 </div>
@@ -756,7 +740,7 @@
         <section id="viewProfile" class="hidden max-w-2xl mx-auto space-y-6 view-enter">
             <div class="flex items-center justify-between">
                 <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Profil</h2>
-                <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-90 transition flex items-center space-x-1.5">
+                <button type="button" onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-90 transition flex items-center space-x-1.5">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Ana Sayfaya Dön</span>
                 </button>
             </div>
@@ -772,7 +756,7 @@
                             <p class="text-xs text-slate-500 dark:text-slate-400" id="profileAccountStatus">Yerel oturum aktif</p>
                         </div>
                     </div>
-                    <button id="profileAuthActionBtn" onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold hover:bg-brand-500 transition">
+                    <button id="profileAuthActionBtn" type="button" onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold hover:bg-brand-500 transition">
                         Giriş / Kayıt
                     </button>
                 </div>
@@ -798,7 +782,7 @@
                 </div>
 
                 <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2.5">
-                    <button onclick="exportUserBackupJSON()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-600 text-white text-xs font-bold transition flex items-center space-x-1.5">
+                    <button type="button" onclick="exportUserBackupJSON()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-600 text-white text-xs font-bold transition flex items-center space-x-1.5">
                         <i data-lucide="hard-drive-download" class="w-3.5 h-3.5"></i>
                         <span>İlerleme & Notları Yedekle (.JSON)</span>
                     </button>
@@ -818,7 +802,7 @@
                     <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Yardım ve Destek</h2>
                     <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Kullanım rehberi, hakkımızda, sıkça sorulan sorular ve iletişim.</p>
                 </div>
-                <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-90 transition flex items-center space-x-1.5">
+                <button type="button" onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-90 transition flex items-center space-x-1.5">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Ana Sayfaya Dön</span>
                 </button>
             </div>
@@ -843,7 +827,7 @@
                         <span>Hakkında</span>
                     </h3>
                     <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                        PathToLearn, 10.000+ derslik katalogu doğal dil ipuçları, hedef süre/amaç algılama ve kişisel not/alternatif ders araçlarıyla birleştiren hızlı öğrenme planlama platformudur.
+                        PathToLearn, gerçek ders kataloğundaki dersleri hedef cümle analizi, kişisel not ve alternatif ders seçimiyle birleştiren öğrenme planlama platformudur.
                     </p>
                 </div>
 
@@ -871,7 +855,7 @@
                     </h3>
                     <input type="text" id="helpContactSubject" placeholder="Konu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
                     <textarea id="helpContactBody" rows="2" placeholder="Mesajın..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"></textarea>
-                    <button onclick="submitHelpMessage()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold transition">
+                    <button type="button" onclick="submitHelpMessage()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold transition">
                         Gönder
                     </button>
                 </div>
@@ -883,75 +867,77 @@
     <!-- Footer -->
     <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 py-6 mt-12 smooth-ui">
         <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-            <div>PathToLearn &copy; 2026 — 10.000+ Derslik Kişisel Yol Haritası Platformu</div>
+            <div>PathToLearn &copy; 2026 — Kişisel Yol Haritası Platformu</div>
             <div class="flex items-center space-x-5 font-semibold">
-                <button onclick="navigateTo('help')" class="hover:underline">Yardım</button>
+                <button type="button" onclick="navigateTo('help')" class="hover:underline">Yardım</button>
                 <span onclick="alert('Çerezler (Cookies): Tema, oturum, notlar, yorumlar ve ilerleme verilerinizi saklamak için kullanılır.')" class="cursor-pointer hover:underline">Çerezler</span>
             </div>
         </div>
     </footer>
 
     <script>
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
         const domainCatalog = [
-            { id: 'History', label: 'Tarih', keywords: ['tarih', 'medeniyet', 'antik', 'osmanlı', 'cumhuriyet', 'savaş', 'çağ', 'imparatorluk', 'arkeoloji'], topics: ['Kadim Medeniyetler ve Kent Kültürü', 'Anadolu ve Yakın Doğu Kronolojisi', 'Ticaret Yolları ve Kültürel Etkileşim', 'Modern Çağın Doğuşu ve Siyasi Dönüşümler', 'Birincil Kaynaklarla Tarih Okuması'] },
-            { id: 'Music', label: 'Müzik', keywords: ['müzik', 'nota', 'ritim', 'akort', 'armoni', 'melodi', 'enstrüman', 'piyano', 'gitar', 'solfej'], topics: ['Nota Okuma ve Ölçü/Ritim Kalıpları', 'Solfej, Aralıklar ve Kulak Eğitimi', 'Majör/Minör Diziler ve Akor Kurma', 'Ezgi Yazımı ve Armonik Eşlik', 'Müzik Türleri ve Ses Kayıt Temelleri'] },
-            { id: 'Art', label: 'Resim', keywords: ['resim', 'çizim', 'karakalem', 'suluboya', 'yağlı boya', 'perspektif', 'kompozisyon', 'renk', 'sanat'], topics: ['Karakalemde Çizgi, Oran ve Tonlama', 'Tek ve Çift Kaçışlı Perspektif', 'Işık, Gölge ve Hacim Modelleme', 'Renk Teorisi ve Boya Teknikleri', 'Kompozisyon, Odak Noktası ve Görsel Anlatım'] },
-            { id: 'Psychology', label: 'Psikoloji', keywords: ['psikoloji', 'zihin', 'davranış', 'duygu', 'bilişsel', 'hafıza', 'motivasyon', 'stres', 'algı', 'gelişim'], topics: ['Davranış ve Zihin Temelleri', 'Dikkat, Çalışma Belleği ve Öğrenme', 'Duygu Düzenleme, Motivasyon ve Stres', 'İnsan Gelişimi ve İletişim Kalıpları', 'Bilişsel Önyargılar ve Karar Verme'] },
-            { id: 'Game', label: 'Oyun Tasarımı', keywords: ['oyun', 'game', 'mekanik', 'level', 'sahne', 'karakter'], topics: ['Çekirdek Mekanikler ve Geri Bildirim Döngüsü', '2D Sahne Akışı ve Karakter Kontrolü', 'Fizik, Çarpışma ve Zorluk Eğrisi', 'Level Tasarımı ve Rehberlik Tasarımı', 'Hızlı Prototipleme ve Oyuncu Testi'] },
-            { id: 'Python', label: 'Python & Yazılım', keywords: ['python', 'yazılım', 'kod', 'programlama', 'script', 'fonksiyon'], topics: ['Değişkenler, Tipler ve Girdi/Çıktı', 'Koşullar, Döngüler ve Yeniden Kullanılabilir Fonksiyonlar', 'Listeler, Sözlükler ve Modüler Yapı', 'Dosya İşlemleri ve Hata Yakalama', 'Otomasyon ve Mini Uygulama Geliştirme'] },
-            { id: 'AI', label: 'Yapay Zeka', keywords: ['yapay zeka', 'ai', 'makine öğrenmesi', 'model', 'sinir ağı', 'derin öğrenme'], topics: ['Yapay Zeka Kavram Haritası ve Kullanım Alanları', 'Eğitim Verisi, Özellik ve Model Mantığı', 'Sınıflandırma, Regresyon ve Değerlendirme', 'Yapay Sinir Ağları ve Katmanlı Öğrenme', 'Güvenli ve Pratik Yapay Zeka Uygulamaları'] },
-            { id: 'Data', label: 'Veri Bilimi', keywords: ['veri', 'analitik', 'istatistik', 'grafik', 'tablo', 'rapor'], topics: ['Ham Veriyi Anlama ve Temizleme Adımları', 'Dağılımlar, Ortalama ve Değişkenlik', 'Doğru Grafik Seçimi ve Görselleştirme', 'Korelasyon ve Trend Analizi', 'Bulguları Net ve Görsel Rapora Dönüştürme'] },
-            { id: 'Finance', label: 'Para Yönetimi', keywords: ['para', 'finans', 'bütçe', 'yatırım', 'birikim', 'tasarruf', 'ekonomi'], topics: ['Aylık Nakit Akışı ve 50/30/20 Bütçe Planı', 'Acil Durum Fonu ve Sabit Gider Optimizasyonu', 'Bileşik Getiri, Enflasyon ve Risk Kavramı', 'Temel Yatırım Araçları ve Çeşitlendirme', 'Kısa ve Orta Vadeli Finansal Hedef Planı'] },
-            { id: 'Tech', label: 'Teknoloji 101', keywords: ['teknoloji', '101', 'dijital', 'bilgisayar', 'internet', 'bulut', 'güvenlik'], topics: ['İşlemci, Bellek ve Depolama Nasıl Çalışır?', 'İnternet Adresleme, DNS ve Tarayıcı Akışı', 'Bulut Depolama ve Senkronizasyon', 'Kimlik Doğrulama, Parola ve Gizlilik', 'Dijital Araçlarla Kişisel Sistem Kurma'] },
-            { id: 'Math', label: 'Matematik', keywords: ['matematik', 'cebirsel', 'mantık', 'olasılık', 'algoritma', 'geometri'], topics: ['Önermeler Mantığı ve İspat Düşüncesi', 'Fonksiyonlar, Oranlar ve Eğimler', 'Olasılık Uzayı ve Beklenen Değer', 'Sayma Teknikleri ve Kombinatorik', 'Algoritmik Karmaşıklık ve Problem Modelleme'] },
-            { id: 'Engineering', label: 'Mühendislik', keywords: ['mühendislik', 'sistem', 'donanım', 'sensör', 'enerji', 'süreç'], topics: ['Gereksinim Analizi ve Mühendislik Kısıtları', 'Alt Sistemlere Ayırma ve Arayüz Tasarımı', 'Sensör Okuma, Sinyal ve Geri Besleme', 'Ölçüm, Tolerans ve Hata Analizi', 'İteratif Test ve Güvenilirlik İyileştirme'] },
-            { id: 'Design', label: 'Tasarım', keywords: ['arayüz', 'ui', 'ux', 'görsel', 'tipografi', 'tasarım'], topics: ['Görsel Hiyerarşi, Boşluk ve Hizalama', 'Kullanıcı Yolculuğu ve Görev Akışları', 'Bileşen Tutarlılığı ve Etkileşim Durumları', 'Tipografi, Renk Kontrastı ve Okunabilirlik', 'Tıklanabilir Prototip ve Kullanılabilirlik Notları'] },
-            { id: 'Business', label: 'İş & Girişim', keywords: ['iş', 'girişim', 'ürün', 'pazar', 'müşteri', 'strateji', 'yönetim'], topics: ['Problem Tespiti ve Hedef Kullanıcı Tanımı', 'Değer Önerisi ve MVP Kapsamı Belirleme', 'Rakip Analizi ve Farklılaşma Noktası', 'Haftalık Hedefler ve Çıktı Takibi', 'Kısa ve Etkili Ürün Sunumu Hazırlama'] },
-            { id: 'Productivity', label: 'Verimlilik', keywords: ['verimlilik', 'odak', 'zaman', 'öğrenme', 'alışkanlık', 'plan'], topics: ['Aralıklı Tekrar ve Aktif Hatırlama', 'Zaman Bloklama ve Öncelik Matrisi', 'Dikkat Dağıtıcıları Azaltma ve Derin Odak', 'Tetikleyici-Rutini-Ödül Alışkanlık Döngüsü', 'Haftalık Değerlendirme ve Sürdürülebilir Tempo'] }
+            { id: 'History', label: 'Tarih', keywords: ['tarih', 'medeniyet', 'antik', 'osmanlı', 'cumhuriyet', 'savaş', 'çağ', 'imparatorluk', 'arkeoloji'] },
+            { id: 'Music', label: 'Müzik', keywords: ['müzik', 'nota', 'ritim', 'akort', 'armoni', 'melodi', 'enstrüman', 'piyano', 'gitar', 'solfej'] },
+            { id: 'Art', label: 'Resim', keywords: ['resim', 'çizim', 'karakalem', 'suluboya', 'yağlı boya', 'perspektif', 'kompozisyon', 'renk', 'sanat'] },
+            { id: 'Psychology', label: 'Psikoloji', keywords: ['psikoloji', 'zihin', 'davranış', 'duygu', 'bilişsel', 'hafıza', 'motivasyon', 'stres', 'algı', 'gelişim'] },
+            { id: 'Game', label: 'Oyun Tasarımı', keywords: ['oyun', 'game', 'mekanik', 'level', 'sahne', 'karakter'] },
+            { id: 'Python', label: 'Python & Yazılım', keywords: ['python', 'yazılım', 'kod', 'programlama', 'script', 'fonksiyon'] },
+            { id: 'AI', label: 'Yapay Zeka', keywords: ['yapay zeka', 'ai', 'makine öğrenmesi', 'model', 'sinir ağı', 'derin öğrenme'] },
+            { id: 'Data', label: 'Veri Bilimi', keywords: ['veri', 'analitik', 'istatistik', 'grafik', 'tablo', 'rapor'] },
+            { id: 'Finance', label: 'Para Yönetimi', keywords: ['para', 'finans', 'bütçe', 'yatırım', 'birikim', 'tasarruf', 'ekonomi'] },
+            { id: 'Tech', label: 'Teknoloji 101', keywords: ['teknoloji', '101', 'dijital', 'bilgisayar', 'internet', 'bulut', 'güvenlik'] },
+            { id: 'Math', label: 'Matematik', keywords: ['matematik', 'cebirsel', 'mantık', 'olasılık', 'algoritma', 'geometri'] },
+            { id: 'Engineering', label: 'Mühendislik', keywords: ['mühendislik', 'sistem', 'donanım', 'sensör', 'enerji', 'süreç'] },
+            { id: 'Design', label: 'Tasarım', keywords: ['arayüz', 'ui', 'ux', 'görsel', 'tipografi', 'tasarım'] },
+            { id: 'Business', label: 'İş & Girişim', keywords: ['iş', 'girişim', 'ürün', 'pazar', 'müşteri', 'strateji', 'yönetim'] },
+            { id: 'Productivity', label: 'Verimlilik', keywords: ['verimlilik', 'odak', 'zaman', 'öğrenme', 'alışkanlık', 'plan'] }
         ];
 
-        const levelsOrder = ['Beginner', 'Intermediate', 'Advanced'];
         const levelTrMap = { 'Beginner': 'Başlangıç', 'Intermediate': 'Orta', 'Advanced': 'İleri' };
+        const blockedInstructors = ['pathtolearn akademi', 'mert demir', 'mert deṁi̇r'];
+
+        function isBlockedInstructor(name) {
+            const clean = (name || '').toLowerCase().trim();
+            if (!clean) return false;
+            return blockedInstructors.some(b => clean.includes(b));
+        }
 
         function loadCustomCourses() {
-            return JSON.parse(localStorage.getItem('ptl_custom_courses_v5') || '[]');
+            const raw = JSON.parse(localStorage.getItem('ptl_custom_courses_v5') || '[]');
+            if (!Array.isArray(raw)) return [];
+            const filtered = raw.filter(c => c && c.instructor && !isBlockedInstructor(c.instructor));
+            if (filtered.length !== raw.length) {
+                localStorage.setItem('ptl_custom_courses_v5', JSON.stringify(filtered));
+            }
+            return filtered;
         }
 
         function saveCustomCourses(list) {
-            localStorage.setItem('ptl_custom_courses_v5', JSON.stringify(list));
+            const cleanList = (list || []).filter(c => c && c.instructor && !isBlockedInstructor(c.instructor));
+            localStorage.setItem('ptl_custom_courses_v5', JSON.stringify(cleanList));
         }
 
+        let ocwRealCourses = [];
         let allCourses = [];
 
-        function build10000CoursePool() {
-            const custom = loadCustomCourses();
-            const generated = [];
-            for (let i = 1; i <= 10000; i++) {
-                const dom = domainCatalog[(i - 1) % domainCatalog.length];
-                const topic = dom.topics[Math.floor((i - 1) / domainCatalog.length) % dom.topics.length];
-                const lvl = levelsOrder[(i - 1) % levelsOrder.length];
-                const inst = instructorsPool[i % instructorsPool.length];
-                const weeks = 2 + ((i * 3) % 7);
-
-                generated.push({
-                    id: `CRS-${i.toString().padStart(5, '0')}`,
-                    code: `${dom.id.slice(0, 3).toUpperCase()}-${10000 + i}`,
-                    title: `${topic} — Modül ${((i - 1) % 25) + 1}`,
-                    domain: dom.id,
-                    domainLabel: dom.label,
-                    level: lvl,
-                    levelLabel: levelTrMap[lvl],
-                    instructor: inst,
-                    duration: `${weeks} Hafta`,
-                    description: `${dom.label} alanında ${levelTrMap[lvl].toLowerCase()} seviyesinde "${topic}" odağında uygulamalı çalışma.`,
-                    sourceUrl: `https://ocw.mit.edu/courses/`
-                });
+        function rebuildCoursePool() {
+            allCourses = [...loadCustomCourses(), ...ocwRealCourses].filter(c => !isBlockedInstructor(c.instructor));
+            const badge = document.getElementById('catalogCountBadge');
+            if (badge) {
+                badge.innerText = allCourses.length > 0
+                    ? `${allCourses.length} Gerçek Ders Kataloğu`
+                    : 'Gerçek OCW Ders Kataloğu';
             }
-            allCourses = [...custom, ...generated];
         }
 
-        localStorage.removeItem('ptl_custom_courses_v5');
-        build10000CoursePool();
+        rebuildCoursePool();
 
         async function loadRealOcwCoursesIntoPool() {
             try {
@@ -989,20 +975,25 @@
                         domainLabel,
                         level,
                         levelLabel: levelTrMap[level] || 'Başlangıç',
-                        instructor: item.instructor || 'MIT Faculty',
+                        instructor: item.instructor || 'MIT Öğretim Kadrosu',
                         duration: item.semester || 'OCW Ders',
                         description: item.description || `${item.department || 'MIT'} dersi.`,
                         sourceUrl: directTarget
                     };
-                }).filter(c => c.sourceUrl);
+                }).filter(c => c.sourceUrl && !isBlockedInstructor(c.instructor));
 
-                if (mapped.length) {
-                    allCourses = [...loadCustomCourses(), ...mapped, ...allCourses];
-                    if (!document.getElementById('viewRecommendedCourses').classList.contains('hidden')) renderRecommendedCoursesTab();
-                    lucide.createIcons();
+                ocwRealCourses = mapped;
+                rebuildCoursePool();
+
+                if (!document.getElementById('viewRecommendedCourses').classList.contains('hidden')) {
+                    renderRecommendedCoursesTab();
                 }
+                if (!document.getElementById('viewCompleted').classList.contains('hidden')) {
+                    renderCompletedTab();
+                }
+                refreshIcons();
             } catch (_) {
-                // JSON yoksa mevcut havuzla devam et
+                // JSON yoksa mevcut gerçek kayıtlarla devam et
             }
         }
 
@@ -1013,11 +1004,11 @@
 
         const DEFAULT_SITE_SETTINGS = {
             heroTitle: 'PathToLearn Nedir, Ne Yapar?',
-            heroDesc: 'PathToLearn, 10.000+ derslik katalog içinde yazdığın cümleden branşı, seviyeyi, hedef süreyi ve destek alanları analiz ederek sana özel yol haritası oluşturur ve ayrı bir sekmede sunar.',
+            heroDesc: 'PathToLearn, gerçek ders kataloğundaki dersler içinden yazdığın cümleye göre branşı, seviyeyi, hedef süreyi ve destek alanları analiz ederek sana özel yol haritası oluşturur ve ayrı bir sekmede sunar.',
             dailyTitle: 'Para Yönetimi ve Odak Çalışması',
             dailyBody: 'Bugün 25 dakikalık odak seansı yap; bütçe veya seçtiğin branştaki ilk adımı tamamla.',
             welcomeTitle: "PathToLearn'e Hoş Geldin!",
-            welcomeText: '10.000+ derslik katalog içinde ne öğrenmek istediğini yaz; yol haritanı ayrı sekmede oluşturalım.',
+            welcomeText: 'Gerçek ders kataloğumuzda ne öğrenmek istediğini cümle olarak yaz; sana özel yol haritanı ayrı sekmede oluşturalım.',
             hideWelcome: false,
             quickChips: [
                 'hızlı bir şekilde oyun tasarlamak istiyorum ama müzik de lazım',
@@ -1132,7 +1123,7 @@
             userState.activeRoadmap = chosen;
             saveUserState();
             renderRoadmapTab();
-            lucide.createIcons();
+            refreshIcons();
             showToast(`"${chosen.title}" yol haritası açıldı.`, 'info');
         }
 
@@ -1150,6 +1141,7 @@
             const html = document.documentElement;
             html.classList.toggle('dark');
             localStorage.setItem('ptl_theme_v5', html.classList.contains('dark') ? 'dark' : 'light');
+            refreshIcons();
         }
 
         (function initThemeAndPalette() {
@@ -1237,20 +1229,21 @@
         }
 
         function getCandidateCourses(info) {
-            let primaryPool = allCourses.filter(c => c.domain === info.domain && c.level === info.level);
-            if (primaryPool.length < 12) {
-                const sameDom = allCourses.filter(c => c.domain === info.domain && !primaryPool.some(x => x.id === c.id));
+            const pool = allCourses.filter(c => !isBlockedInstructor(c.instructor));
+            let primaryPool = pool.filter(c => c.domain === info.domain && c.level === info.level);
+            if (primaryPool.length < 6) {
+                const sameDom = pool.filter(c => c.domain === info.domain && !primaryPool.some(x => x.id === c.id));
                 primaryPool = [...primaryPool, ...sameDom];
             }
 
             let combined = [...primaryPool];
             if (info.secondaryDomain) {
-                const secPool = allCourses.filter(c => c.domain === info.secondaryDomain && !combined.some(x => x.id === c.id)).slice(0, 6);
+                const secPool = pool.filter(c => c.domain === info.secondaryDomain && !combined.some(x => x.id === c.id)).slice(0, 4);
                 combined = [...combined, ...secPool];
             }
 
-            if (combined.length < 24) {
-                const rest = allCourses.filter(c => !combined.some(x => x.id === c.id));
+            if (combined.length < 12) {
+                const rest = pool.filter(c => !combined.some(x => x.id === c.id));
                 combined = [...combined, ...rest];
             }
 
@@ -1271,7 +1264,7 @@
                     const kwMatched = combined.filter(c =>
                         `${c.title} ${c.description}`.toLowerCase().includes(info.keyword)
                     );
-                    if (kwMatched.length >= 6) {
+                    if (kwMatched.length >= 2) {
                         combined = kwMatched;
                     }
                 }
@@ -1313,11 +1306,15 @@
             const candidates = getCandidateCourses(rm.meta);
             const existingIds = new Set(rm.courses.map(c => c.id));
             const additions = candidates.filter(c => !existingIds.has(c.id)).slice(0, nextLimit - currentCount);
+            if (!additions.length) {
+                showToast('Gösterilecek başka uygun ders bulunamadı.', 'info');
+                return;
+            }
             rm.courses = [...rm.courses, ...additions];
             rm.desc = buildRoadmapSubtitle(rm.meta, rm.courses.length);
             registerRoadmapInHistory(rm);
             renderRoadmapTab();
-            lucide.createIcons();
+            refreshIcons();
             showToast(`Toplam ${rm.courses.length} ders listeleniyor.`, 'success');
         }
 
@@ -1329,21 +1326,23 @@
 
             const currentCourse = rm.courses[idx];
             const usedIds = new Set(rm.courses.map(c => c.id));
-            const alt = allCourses.find(c =>
+            const pool = allCourses.filter(c => !isBlockedInstructor(c.instructor));
+            const alt = pool.find(c =>
                 !usedIds.has(c.id) &&
                 c.domain === currentCourse.domain &&
                 c.level === currentCourse.level
-            ) || allCourses.find(c => !usedIds.has(c.id) && c.domain === currentCourse.domain);
+            ) || pool.find(c => !usedIds.has(c.id) && c.domain === currentCourse.domain)
+              || pool.find(c => !usedIds.has(c.id));
 
             if (!alt) {
-                showToast('Bu kriterde başka alternatif ders bulunamadı.', 'info');
+                showToast('Başka alternatif ders bulunamadı.', 'info');
                 return;
             }
 
             rm.courses[idx] = alt;
             registerRoadmapInHistory(rm);
             renderRoadmapTab();
-            lucide.createIcons();
+            refreshIcons();
             showToast(`Ders "${alt.title}" ile değiştirildi.`, 'success');
         }
 
@@ -1523,7 +1522,7 @@
             if (key === 'admin') renderAdminTab();
             if (key === 'profile') renderProfileTab();
 
-            lucide.createIcons();
+            refreshIcons();
             window.scrollTo({ top: 0, behavior: 'smooth' });
             setTimeout(syncScrollButtons, 150);
         }
@@ -1533,13 +1532,14 @@
             document.getElementById('homeHeroDesc').innerText = siteSettings.heroDesc;
             document.getElementById('dailyTipTitle').innerText = siteSettings.dailyTitle;
             document.getElementById('dailyTipBody').innerText = siteSettings.dailyBody;
+            rebuildCoursePool();
 
             const chips = siteSettings.quickChips && siteSettings.quickChips.length === 4
                 ? siteSettings.quickChips
                 : DEFAULT_SITE_SETTINGS.quickChips;
 
             document.getElementById('quickSentenceChips').innerHTML = chips.map(s => `
-                <button onclick="applyQuickSentence('${s.replace(/'/g, "\\'")}')" class="text-left p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-500 bg-slate-50/70 dark:bg-slate-800/40 transition flex items-center justify-between gap-2 group">
+                <button type="button" onclick="applyQuickSentence('${s.replace(/'/g, "\\'")}')" class="text-left p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-500 bg-slate-50/70 dark:bg-slate-800/40 transition flex items-center justify-between gap-2 group">
                     <span class="text-xs font-bold text-slate-700 dark:text-slate-200 line-clamp-2">${s}</span>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-brand-500 shrink-0 transition"></i>
                 </button>
@@ -1567,7 +1567,7 @@
             listEl.innerHTML = list.map((rm, i) => {
                 const isCurrent = rm.title === activeTitle;
                 return `
-                    <button onclick="selectSavedRoadmap(${i})" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center space-x-1.5 ${isCurrent ? 'bg-brand-600 text-white border-brand-600 shadow-sm' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-500'}">
+                    <button type="button" onclick="selectSavedRoadmap(${i})" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center space-x-1.5 ${isCurrent ? 'bg-brand-600 text-white border-brand-600 shadow-sm' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-500'}">
                         <i data-lucide="route" class="w-3.5 h-3.5"></i>
                         <span class="max-w-[220px] truncate">${rm.title}</span>
                     </button>
@@ -1597,13 +1597,14 @@
                 stagesEl.innerHTML = `
                     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-12 text-center space-y-5 shadow-sm">
                         <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Şu an herhangi bir haritanız bulunmuyor</h3>
-                        <button onclick="focusRoadmapCreator()" class="px-6 py-3 rounded-2xl accent-gradient hover:opacity-95 text-white text-xs sm:text-sm font-extrabold transition shadow-lg inline-flex items-center space-x-2">
+                        <button type="button" onclick="focusRoadmapCreator()" class="px-6 py-3 rounded-2xl accent-gradient hover:opacity-95 text-white text-xs sm:text-sm font-extrabold transition shadow-lg inline-flex items-center space-x-2">
                             <i data-lucide="wand-2" class="w-4 h-4"></i>
                             <span>Yol Haritası Oluşturun</span>
                         </button>
                     </div>
                 `;
                 updateCountersAndBars();
+                refreshIcons();
                 return;
             }
 
@@ -1621,7 +1622,7 @@
             const q = (document.getElementById('roadmapQuickSearch')?.value || '').toLowerCase().trim();
             const lvlFilter = document.getElementById('roadmapLevelFilter')?.value || 'ALL';
 
-            let courses = rm.courses || [];
+            let courses = (rm.courses || []).filter(c => !isBlockedInstructor(c.instructor));
             if (lvlFilter !== 'ALL') {
                 courses = courses.filter(c => c.level === lvlFilter);
             }
@@ -1635,14 +1636,15 @@
             if (!courses.length) {
                 stagesEl.innerHTML = `
                     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center text-xs text-slate-500">
-                        Seçili filtreye uyan ders bulunamadı.
+                        Seçili filtreye uyan gerçek ders bulunamadı.
                     </div>
                 `;
                 updateCountersAndBars();
+                refreshIcons();
                 return;
             }
 
-            const chunkSize = Math.max(4, Math.ceil(courses.length / 3));
+            const chunkSize = Math.max(1, Math.ceil(courses.length / 3));
             const stages = [
                 { name: '1. Aşama — Temel Kavramlar', items: courses.slice(0, chunkSize) },
                 { name: '2. Aşama — Uygulama ve Pratik', items: courses.slice(chunkSize, chunkSize * 2) },
@@ -1665,6 +1667,7 @@
             `).join('');
 
             updateCountersAndBars();
+            refreshIcons();
         }
 
         function renderCourseCard(course, showRoadmapTools = false) {
@@ -1703,13 +1706,13 @@
                                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             </a>
                             ${showRoadmapTools ? `
-                                <button onclick="replaceCourseWithAlternative('${course.id}')" class="text-xs font-bold text-slate-500 hover:text-brand-600 inline-flex items-center space-x-1" title="Alternatif Ders Getir">
+                                <button type="button" onclick="replaceCourseWithAlternative('${course.id}')" class="text-xs font-bold text-slate-500 hover:text-brand-600 inline-flex items-center space-x-1" title="Alternatif Ders Getir">
                                     <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                                     <span>Alternatif</span>
                                 </button>
                             ` : ''}
                         </div>
-                        <button onclick="toggleCourseDone('${course.id}', '${course.title.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center space-x-1.5 ${done ? 'bg-brand-600 text-white border-brand-600' : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                        <button type="button" onclick="toggleCourseDone('${course.id}', '${course.title.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center space-x-1.5 ${done ? 'bg-brand-600 text-white border-brand-600' : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
                             <i data-lucide="${done ? 'check-circle' : 'circle'}" class="w-3.5 h-3.5"></i>
                             <span>${done ? 'Tamamlandı' : 'Bitir'}</span>
                         </button>
@@ -1786,7 +1789,7 @@
                             ${ex.steps.map(s => `<li class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">${s}</li>`).join('')}
                         </ul>
                     </div>
-                    <button onclick="applyQuickSentence('${ex.q}')" class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-600 text-white text-xs font-extrabold transition">
+                    <button type="button" onclick="applyQuickSentence('${ex.q}')" class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-600 text-white text-xs font-extrabold transition">
                         Yol Haritası Sekmesinde Aç
                     </button>
                 </div>
@@ -1794,17 +1797,26 @@
         }
 
         function renderRecommendedCoursesTab() {
-            const domainsToShow = ['History', 'Music', 'Art', 'Psychology', 'Finance', 'Tech'];
-            const list = [];
-            domainsToShow.forEach(dom => {
-                const found = allCourses.filter(c => c.domain === dom).slice(0, 2);
-                list.push(...found);
-            });
-            document.getElementById('recommendedCoursesGrid').innerHTML = list.map(c => renderCourseCard(c, false)).join('');
+            const container = document.getElementById('recommendedCoursesGrid');
+            const pool = allCourses.filter(c => !isBlockedInstructor(c.instructor));
+            if (!pool.length) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-10 text-center space-y-2">
+                        <i data-lucide="book-open" class="w-10 h-10 mx-auto text-slate-400"></i>
+                        <div class="font-bold text-sm">Gerçek dersler yükleniyor veya katalogda kayıt bulunmuyor</div>
+                        <p class="text-xs text-slate-500">public/mit_ocw_all_courses.json dosyası yüklendiğinde gerçek dersler burada listelenir.</p>
+                    </div>
+                `;
+                refreshIcons();
+                return;
+            }
+            const list = pool.slice(0, 12);
+            container.innerHTML = list.map(c => renderCourseCard(c, false)).join('');
+            refreshIcons();
         }
 
         function renderCompletedTab() {
-            const done = allCourses.filter(c => userState.completedCourseIds.includes(c.id));
+            const done = allCourses.filter(c => userState.completedCourseIds.includes(c.id) && !isBlockedInstructor(c.instructor));
             const container = document.getElementById('completedCoursesContainer');
             if (!done.length) {
                 container.innerHTML = `
@@ -1814,9 +1826,11 @@
                         <p class="text-xs text-slate-500">Yol haritasındaki dersleri bitirdikçe burada görünür.</p>
                     </div>
                 `;
+                refreshIcons();
                 return;
             }
             container.innerHTML = done.map(c => renderCourseCard(c, false)).join('');
+            refreshIcons();
         }
 
         function renderAdminTab() {
@@ -1866,9 +1880,20 @@
             const title = document.getElementById('adminCourseTitle').value.trim();
             const domain = document.getElementById('adminCourseDomain').value;
             const level = document.getElementById('adminCourseLevel').value;
+            const instructor = document.getElementById('adminCourseInstructor').value.trim();
 
             if (!title) {
                 showToast('Lütfen ders adını gir.', 'error');
+                return;
+            }
+
+            if (!instructor) {
+                showToast('Lütfen gerçek bir eğitmen adı gir.', 'error');
+                return;
+            }
+
+            if (isBlockedInstructor(instructor)) {
+                showToast('Bu eğitmen adı engellenmiştir ve eklenemez.', 'error');
                 return;
             }
 
@@ -1883,15 +1908,14 @@
                 levelLabel: levelTrMap[level] || level,
                 instructor,
                 duration: '4 Hafta',
-                description: `${domainLabel} branşında admin tarafından kalıcı olarak eklenen ders.`,
+                description: `${domainLabel} branşında eklenen gerçek eğitmenli ders.`,
                 sourceUrl: 'https://ocw.mit.edu/courses/'
             };
 
             const customList = loadCustomCourses();
             customList.unshift(newCourse);
             saveCustomCourses(customList);
-            localStorage.removeItem('ptl_custom_courses_v5');
-        build10000CoursePool();
+            rebuildCoursePool();
 
             document.getElementById('adminCourseTitle').value = '';
             document.getElementById('adminCourseInstructor').value = '';
@@ -1910,7 +1934,7 @@
                         <strong class="text-slate-900 dark:text-white">${c.author}:</strong>
                         <span class="text-slate-600 dark:text-slate-300 ml-1">${c.text}</span>
                     </div>
-                    <button onclick="deleteAdminComment(${c.id})" class="px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-bold hover:opacity-80 shrink-0">
+                    <button type="button" onclick="deleteAdminComment(${c.id})" class="px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-bold hover:opacity-80 shrink-0">
                         Sil
                     </button>
                 </div>
@@ -1946,7 +1970,7 @@
             const goalsEl = document.getElementById('profileRecentGoals');
             goalsEl.innerHTML = userState.recentGoals.length
                 ? userState.recentGoals.map(g => `
-                    <button onclick="applyQuickSentence('${g.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold hover:border-brand-500 border border-transparent transition">
+                    <button type="button" onclick="applyQuickSentence('${g.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold hover:border-brand-500 border border-transparent transition">
                         ${g}
                     </button>
                 `).join('')
@@ -1989,7 +2013,7 @@
                     <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${c.text}</p>
                 </div>
             `).join('');
-            lucide.createIcons();
+            refreshIcons();
         }
 
         function toggleCourseDone(id, title) {
@@ -2006,7 +2030,7 @@
             if (!document.getElementById('viewRoadmap').classList.contains('hidden')) renderRoadmapTab();
             if (!document.getElementById('viewRecommendedCourses').classList.contains('hidden')) renderRecommendedCoursesTab();
             if (!document.getElementById('viewCompleted').classList.contains('hidden')) renderCompletedTab();
-            lucide.createIcons();
+            refreshIcons();
         }
 
         function updateCountersAndBars() {
@@ -2031,7 +2055,7 @@
             document.getElementById('welcomeModalText').innerText = siteSettings.welcomeText;
             document.getElementById('dontShowWelcomeCheckbox').checked = !!siteSettings.hideWelcome;
             document.getElementById('welcomeModal').classList.remove('hidden');
-            lucide.createIcons();
+            refreshIcons();
         }
 
         function closeWelcomeModal(e) {
@@ -2047,7 +2071,7 @@
         function openAuthModal(mode = 'login') {
             switchAuthMode(mode);
             document.getElementById('authModal').classList.remove('hidden');
-            lucide.createIcons();
+            refreshIcons();
         }
 
         function closeAuthModal(e) {
@@ -2155,14 +2179,14 @@
                 outBtn.classList.add('hidden');
             }
             updateCountersAndBars();
-            lucide.createIcons();
+            refreshIcons();
         }
 
         function openCertificate() {
             document.getElementById('certUserName').innerText = currentUser || 'Öğrenci';
             document.getElementById('certDate').innerText = `Tarih: ${new Date().toLocaleDateString('tr-TR')}`;
             document.getElementById('certificateModal').classList.remove('hidden');
-            lucide.createIcons();
+            refreshIcons();
         }
 
         function closeCertificate(e) {
@@ -2201,11 +2225,15 @@
         }
 
         // BAŞLATMA
+        localStorage.removeItem('ptl_custom_courses_v5');
+        localStorage.removeItem('ptl_site_settings_v5');
+        siteSettings = loadSiteSettings();
         syncHeaderAuth();
         navigateTo('home');
         openWelcomeModal(false);
         syncScrollButtons();
         loadRealOcwCoursesIntoPool();
+        refreshIcons();
     </script>
 </body>
 </html>
