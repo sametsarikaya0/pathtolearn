@@ -18,28 +18,24 @@ def clean_html(text):
 def extract_video_url(item):
     for key in ("video_url", "stream_url", "download_url"):
         val = item.get(key)
-        if isinstance(val, str) and val.startswith("http"):
-            return val
+        if isinstance(val, str) and val.strip().startswith(("http://", "https://")):
+            return val.strip()
 
     for run in item.get("runs") or []:
         for key in ("video_url", "url", "delivery_url"):
             val = run.get(key)
-            if isinstance(val, str) and (
-                "video" in val.lower()
-                or "youtube" in val.lower()
-                or "youtu.be" in val.lower()
-            ):
-                return val
+            if isinstance(val, str) and val.strip().startswith(("http://", "https://")):
+                low = val.lower()
+                if "video" in low or "youtube" in low or "youtu.be" in low:
+                    return val.strip()
 
     serialized = json.dumps(item, ensure_ascii=False)
     match = VIDEO_URL_PATTERN.search(serialized)
     if match:
-        return match.group(0)
+        return match.group(0).strip()
 
     base_url = (item.get("url") or "").strip()
-    if base_url:
-        if "ocw.mit.edu/courses/" in base_url:
-            return base_url.rstrip("/") + "/video_galleries/video-lectures/"
+    if base_url.startswith(("http://", "https://")):
         return base_url
 
     return ""

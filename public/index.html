@@ -975,7 +975,11 @@
 
                     const lvlText = (item.level || '').toLowerCase();
                     const level = lvlText.includes('graduate') ? 'Advanced' : (lvlText.includes('undergraduate') ? 'Intermediate' : 'Beginner');
-                    const directTarget = (item.video_url || item.url || '').trim();
+                    const rawVideo = (item.video_url || '').trim();
+                    const rawCourse = (item.url || '').trim();
+                    const directTarget = /^https?:\/\//i.test(rawVideo)
+                        ? rawVideo
+                        : (/^https?:\/\//i.test(rawCourse) ? rawCourse : '');
 
                     return {
                         id: item.id || `MIT-${idx + 1}`,
