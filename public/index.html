@@ -945,13 +945,62 @@
                     instructor: inst,
                     duration: `${weeks} Hafta`,
                     description: `${dom.label} alanında ${levelTrMap[lvl].toLowerCase()} seviyesinde "${topic}" odağında uygulamalı çalışma.`,
-                    searchUrl: `https://ocw.mit.edu/search/?q=${encodeURIComponent(topic + ' ' + dom.label)}`
+                    sourceUrl: `https://ocw.mit.edu/courses/`
                 });
             }
             allCourses = [...custom, ...generated];
         }
 
         build10000CoursePool();
+
+        async function loadRealOcwCoursesIntoPool() {
+            try {
+                const res = await fetch('./mit_ocw_all_courses.json', { cache: 'no-store' });
+                if (!res.ok) return;
+                const rawList = await res.json();
+                if (!Array.isArray(rawList) || !rawList.length) return;
+
+                const mapped = rawList.map((item, idx) => {
+                    const deptText = (item.department || '').toLowerCase();
+                    let domain = 'Tech';
+                    let domainLabel = 'Teknoloji 101';
+
+                    if (deptText.includes('history')) { domain = 'History'; domainLabel = 'Tarih'; }
+                    else if (deptText.includes('music')) { domain = 'Music'; domainLabel = 'Müzik'; }
+                    else if (deptText.includes('art') || deptText.includes('architecture')) { domain = 'Art'; domainLabel = 'Resim'; }
+                    else if (deptText.includes('brain') || deptText.includes('psychology')) { domain = 'Psychology'; domainLabel = 'Psikoloji'; }
+                    else if (deptText.includes('computer') || deptText.includes('electrical')) { domain = 'Python'; domainLabel = 'Python & Yazılım'; }
+                    else if (deptText.includes('math')) { domain = 'Math'; domainLabel = 'Matematik'; }
+                    else if (deptText.includes('economics') || deptText.includes('sloan') || deptText.includes('management')) { domain = 'Finance'; domainLabel = 'Para Yönetimi'; }
+
+                    const lvlText = (item.level || '').toLowerCase();
+                    const level = lvlText.includes('graduate') ? 'Advanced' : (lvlText.includes('undergraduate') ? 'Intermediate' : 'Beginner');
+                    const directTarget = (item.video_url || item.url || '').trim();
+
+                    return {
+                        id: item.id || `MIT-${idx + 1}`,
+                        code: item.code || 'MIT',
+                        title: item.title || `MIT Dersi ${idx + 1}`,
+                        domain,
+                        domainLabel,
+                        level,
+                        levelLabel: levelTrMap[level] || 'Başlangıç',
+                        instructor: item.instructor || 'MIT Faculty',
+                        duration: item.semester || 'OCW Ders',
+                        description: item.description || `${item.department || 'MIT'} dersi.`,
+                        sourceUrl: directTarget
+                    };
+                }).filter(c => c.sourceUrl);
+
+                if (mapped.length) {
+                    allCourses = [...loadCustomCourses(), ...mapped, ...allCourses];
+                    if (!document.getElementById('viewRecommendedCourses').classList.contains('hidden')) renderRecommendedCoursesTab();
+                    lucide.createIcons();
+                }
+            } catch (_) {
+                // JSON yoksa mevcut havuzla devam et
+            }
+        }
 
         const ADMIN_CREDENTIALS = {
             username: 'admin',
@@ -1030,7 +1079,6 @@
                 st.recentGoals = [];
             }
 
-            // Her yeni oturum/sayfa açılışında yol haritası başlangıçta boş olsun
             st.activeRoadmap = null;
             st.savedRoadmaps = [];
 
@@ -1084,7 +1132,6 @@
             showToast(`"${chosen.title}" yol haritası açıldı.`, 'info');
         }
 
-        // RENK PALETİ & AÇIK/KOYU TEMA YÖNETİMİ
         const validPalettes = ['indigo', 'ocean', 'rose', 'amber', 'emerald'];
 
         function setColorPalette(palette) {
@@ -1109,7 +1156,6 @@
             setColorPalette(savedPalette);
         })();
 
-        // AKILLI YUKARI / AŞAĞI KAYDIRMA
         function scrollToTopSmooth() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -1132,7 +1178,6 @@
 
         window.addEventListener('scroll', syncScrollButtons, { passive: true });
 
-        // GELİŞMİŞ CÜMLE ANALİZİ
         function analyzeSentenceAndFilters(sentence, forcedDomain = null, forcedLevel = null, keyword = '') {
             const text = (sentence || '').toLowerCase().trim();
             const kw = (keyword || '').toLowerCase().trim();
@@ -1621,6 +1666,7 @@
         function renderCourseCard(course, showRoadmapTools = false) {
             const done = userState.completedCourseIds.includes(course.id);
             const noteVal = (userState.courseNotes[course.id] || '').replace(/"/g, '&quot;');
+            const directSourceUrl = course.sourceUrl || course.url || 'https://ocw.mit.edu/courses/';
 
             return `
                 <div class="rounded-2xl border ${done ? 'border-brand-500/60 bg-brand-50/30 dark:bg-brand-950/15' : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/35'} p-5 flex flex-col justify-between space-y-4 smooth-ui">
@@ -1648,8 +1694,8 @@
 
                     <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-200/70 dark:border-slate-800">
                         <div class="flex items-center space-x-3">
-                            <a href="${course.searchUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-brand-600 inline-flex items-center space-x-1">
-                                <span>Kaynak Ara</span>
+                            <a href="${directSourceUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-brand-600 inline-flex items-center space-x-1">
+                                <span>Kaynağa Git</span>
                                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             </a>
                             ${showRoadmapTools ? `
@@ -1835,7 +1881,7 @@
                 instructor,
                 duration: '4 Hafta',
                 description: `${domainLabel} branşında admin tarafından kalıcı olarak eklenen ders.`,
-                searchUrl: `https://ocw.mit.edu/search/?q=${encodeURIComponent(title)}`
+                sourceUrl: 'https://ocw.mit.edu/courses/'
             };
 
             const customList = loadCustomCourses();
@@ -2155,6 +2201,7 @@
         navigateTo('home');
         openWelcomeModal(false);
         syncScrollButtons();
+        loadRealOcwCoursesIntoPool();
     </script>
 </body>
 </html>
